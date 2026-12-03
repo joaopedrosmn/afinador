@@ -130,7 +130,7 @@ const $=id=>document.getElementById(id);
 const NOTES=['Dó','Dó#','Ré','Ré#','Mi','Fá','Fá#','Sol','Sol#','Lá','Lá#','Si'];
 const EN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const PRE={
-  tanta:{name:'Tantã',lo:45,hi:260,lugs:8,sizes:[['12"',45],['13"',43],['14"',41]]},
+  tanta:{name:'Tantã',lo:45,hi:260,lugs:4,sizes:[['12"',45],['13"',43],['14"',41]]},
   pandeiro:{name:'Pandeiro',lo:110,hi:650,lugs:6,sizes:[['10"',59],['11"',57],['12"',55]]}
 };
 const m2f=m=>440*2**((m-69)/12);
@@ -138,9 +138,9 @@ const f2m=f=>69+12*Math.log2(f/440);
 const nm=m=>{const r=Math.round(m),o=Math.floor(r/12)-1,i=((r%12)+12)%12;return {pt:NOTES[i]+o,en:EN[i]+o,r}};
 const cents=(f,ref)=>1200*Math.log2(f/ref);
 
-let S={inst:'tanta',size:0,tgt:{tanta:45,pandeiro:59},mode:'nota',lugs:{tanta:8,pandeiro:6},vals:[],sel:0,hist:[]};
-try{const s=JSON.parse(localStorage.getItem('afinador-perc')||'null');if(s)Object.assign(S,s,{vals:[],hist:[],sel:0})}catch(e){}
-const save=()=>{try{localStorage.setItem('afinador-perc',JSON.stringify({inst:S.inst,size:S.size,tgt:S.tgt,mode:S.mode,lugs:S.lugs}))}catch(e){}};
+let S={inst:'tanta',size:0,tgt:{tanta:45,pandeiro:59},mode:'nota',lugs:{tanta:4,pandeiro:6},vals:[],sel:0,hist:[]};
+try{const s=JSON.parse(localStorage.getItem('afinador-perc-v2')||'null');if(s)Object.assign(S,s,{vals:[],hist:[],sel:0})}catch(e){}
+const save=()=>{try{localStorage.setItem('afinador-perc-v2',JSON.stringify({inst:S.inst,size:S.size,tgt:S.tgt,mode:S.mode,lugs:S.lugs}))}catch(e){}};
 const P=()=>PRE[S.inst];
 const nL=()=>S.lugs[S.inst];
 
