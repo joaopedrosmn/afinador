@@ -337,6 +337,7 @@ const pick=e=>{const g=e.target.closest('.lug');if(!g)return;if(S.mode!=='lug'){
 $('drum').addEventListener('click',pick);
 $('drum').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
 render();
+if(window.top===window){$('mic').classList.add('go');$('recl').classList.remove('go');$('mic').parentNode.prepend($('mic'));say('Toque em “Microfone ao vivo”, permita o acesso e bata na pele.')}
 }
 </script>
 </body>
